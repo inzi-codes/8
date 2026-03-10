@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Rukhiii — InZiiii's Entire Universe | The Complete Love Story</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Upright:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Great+Vibes&family=Exo+2:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   TOKENS & RESET — Unified Color System
+========================================================== */
+:root {
+  --rose: #FF2D78;
+  --rose-dark: #C0133B;
+  --rose-pale: #FFB3C6;
+  --rose2: #ff0055;
+  --gold: #FFD700;
+  --gold2: #ffaa00;
+  --amber: #FF8C00;
+  --teal: #00F5D4;
+  --cyan: #00d4ff;
+  --indigo: #6C63FF;
+  --purple: #9B5DE5;
+  --green: #39ff14;
+  --midnight: #03000a;
+  --deep: #0a0018;
+  --panel: rgba(255, 255, 255, 0.032);
+  --border: rgba(255, 215, 0, 0.18);
+  --text: #FFF0F5;
+  --muted: rgba(255, 240, 245, 0.74);
+  --r16: 16px;
+  --r24: 24px;
+  --r32: 32px;
+  --shadow-rose: 0 0 40px rgba(255, 45, 120, 0.35);
+  --shadow-gold: 0 0 40px rgba(255, 215, 0, 0.25);
+  --shadow-teal: 0 0 40px rgba(0, 245, 212, 0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Cormorant Upright', serif;
+  background: var(--midnight);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(255, 45, 120, 0.4);
+  color: #fff;
+}
+
+img { max-width: 100%; display: block; }
+button { cursor: none; font-family: inherit; border: none; outline: none; background: none; }
+a { color: inherit; text-decoration: none; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0D0020; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--rose), var(--gold)); border-radius: 3px; }
+
+/* ==========================================================
+   CURSOR — Enhanced
+========================================================== */
+#cur, #cur2 {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+#cur {
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle, #fff 10%, var(--gold) 50%, var(--rose) 100%);
+  box-shadow: 0 0 18px var(--gold), 0 0 40px var(--rose);
+  transition: width 0.15s, height 0.15s;
+}
+
+#cur2 {
+  width: 9px;
+  height: 9px;
+  background: rgba(255, 45, 120, 0.7);
+  transition: left 0.12s ease, top 0.12s ease;
+}
+
+body:hover #cur {
+  width: 26px;
+  height: 26px;
+}
+
+/* ==========================================================
+   FIXED CANVASES
+========================================================== */
+#bgc, #fwc {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#bgc { z-index: 0; }
+#fwc { z-index: 4; }
+
+/* ==========================================================
+   NAVIGATION — Unified
+========================================================== */
+#sidenav {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.snav {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 180, 200, 0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.snav::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(13, 0, 32, 0.96);
+  color: var(--gold);
+  font-family: 'Dancing Script', cursive;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.snav:hover::after { opacity: 1; }
+.snav.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px var(--gold), 0 0 24px var(--rose); }
+.snav:hover { border-color: var(--rose); transform: scale(1.4); }
+
+/* Progress Bar */
+#hpbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose), var(--gold), var(--teal), var(--rose));
+  background-size: 300% 100%;
+  animation: barShift 4s linear infinite;
+  z-index: 9000;
+  transition: width 0.4s ease;
+}
+
+@keyframes barShift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+/* Mobile Navigation */
+#mobnav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9100;
+  background: rgba(4, 0, 12, 0.97);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 215, 0, 0.12);
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+  justify-content: space-around;
+  align-items: center;
+}
+
+.mnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 0.7rem;
+  color: rgba(255, 180, 200, 0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 4px 6px;
+  min-width: 48px;
+}
+
+.mnav-btn .mico {
+  font-size: 1.4rem;
+  transition: all 0.3s;
+}
+
+.mnav-btn.on, .mnav-btn:hover { color: var(--gold); }
+.mnav-btn.on .mico, .mnav-btn:hover .mico {
+  filter: drop-shadow(0 0 8px var(--gold));
+  transform: scale(1.2);
+}
+
+@media (max-width: 700px) {
+  #mobnav { display: flex; }
+  #sidenav { display: none; }
+  body { padding-bottom: 72px; }
+  #hpbar { bottom: 72px; }
+}
+
+/* ==========================================================
+   PAGE SYSTEM & UTILITIES
+========================================================== */
+.pg {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.sec-label {
+  width: 100%;
+  text-align: center;
+  padding: 56px 20px 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.sec-label-text {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.2rem, 4vw, 2.4rem);
+  background: linear-gradient(90deg, var(--gold), var(--rose-pale), var(--teal), var(--gold));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: barShift 4s linear infinite;
+  letter-spacing: 0.06em;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 44px auto;
+  width: 100%;
+  max-width: 720px;
+  padding: 0 24px;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-inner {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 14px var(--gold);
+}
+
+/* Glass Cards */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 45, 120, 0.065), rgba(255, 215, 0, 0.03), rgba(108, 99, 255, 0.065));
+  border: 1px solid var(--border);
+  border-radius: var(--r24);
+  backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.hacker-glass {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(57, 255, 20, 0.04), rgba(0, 245, 212, 0.05));
+  border: 1px solid rgba(0, 245, 212, 0.2);
+  border-radius: var(--r24);
+  backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.1), inset 0 0 30px rgba(57, 255, 20, 0.03);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(13px, 2.5vw, 18px) clamp(22px, 4vw, 48px);
+  border-radius: 50px;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(0.95rem, 2.8vw, 1.4rem);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  border-radius: 50px;
+}
+
+.btn:hover::before { opacity: 1; }
+.btn:hover { transform: translateY(-4px) scale(1.04); }
+
+.btn-r {
+  border-color: var(--rose);
+  color: var(--rose);
+  --bg: rgba(255, 45, 120, 0.15);
+  box-shadow: 0 0 20px rgba(255, 45, 120, 0.2);
+}
+.btn-r:hover { box-shadow: 0 0 40px rgba(255, 45, 120, 0.5), 0 10px 30px rgba(255, 45, 120, 0.3); }
+
+.btn-g {
+  border-color: var(--gold);
+  color: var(--gold);
+  --bg: rgba(255, 215, 0, 0.1);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+.btn-g:hover { box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); }
+
+.btn-t {
+  border-color: var(--teal);
+  color: var(--teal);
+  --bg: rgba(0, 245, 212, 0.1);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.2);
+}
+.btn-t:hover { box-shadow: 0 0 40px rgba(0, 245, 212, 0.4); }
+
+.btn-p {
+  border-color: var(--purple);
+  color: var(--purple);
+  --bg: rgba(155, 93, 229, 0.12);
+}
+.btn-p:hover { box-shadow: 0 0 40px rgba(155, 93, 229, 0.5); }
+
+.btn-hack {
+  border-color: var(--green);
+  color: var(--green);
+  --bg: rgba(57, 255, 20, 0.1);
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(0.82rem, 2.1vw, 1.1rem);
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+  animation: hackFlicker 5s ease-in-out infinite;
+}
+.btn-hack:hover { box-shadow: 0 0 40px rgba(57, 255, 20, 0.5); }
+
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(70px) scale(0.93); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.13); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+  70% { transform: scale(1); }
+}
+
+@keyframes nameGrad {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes megaPulse {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(255, 45, 120, 0.4)); }
+  50% { filter: drop-shadow(0 0 80px rgba(255, 215, 0, 0.7)) drop-shadow(0 0 120px rgba(255, 45, 120, 0.5)); }
+}
+
+@keyframes blinkPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes hackFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.2; }
+  94% { opacity: 1; }
+  97% { opacity: 0.5; }
+  98% { opacity: 1; }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes glowRose {
+  0%, 100% { text-shadow: 0 0 12px var(--rose); }
+  50% { text-shadow: 0 0 30px #fff, 0 0 60px var(--rose), 0 0 100px #ff0099; }
+}
+
+@keyframes glowTeal {
+  0%, 100% { text-shadow: 0 0 10px var(--teal); }
+  50% { text-shadow: 0 0 25px #fff, 0 0 60px var(--teal); }
+}
+
+@keyframes orbit3d {
+  0%, 100% { transform: translateY(0) rotateY(0) rotateX(0) scale(1); }
+  25% { transform: translateY(-22px) rotateY(20deg) rotateX(5deg) scale(1.05); }
+  75% { transform: translateY(-10px) rotateY(-20deg) rotateX(-5deg) scale(1.03); }
+}
+
+@keyframes reasonPop {
+  from { opacity: 0; transform: scale(0.8) translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   PAGE 1 — LANDING (Enhanced)
+========================================================== */
+#p1 {
+  justify-content: center;
+  background: radial-gradient(ellipse 90% 80% at 50% 50%, rgba(100, 0, 50, 0.55) 0%, rgba(13, 0, 32, 0.82) 50%, var(--midnight) 100%);
+  min-height: 100vh;
+  cursor: none;
+}
+
+.landing-core {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 40px 20px;
+  animation: riseIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.l-pre {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.7rem, 2vw, 0.95rem);
+  letter-spacing: 0.5em;
+  color: var(--teal);
+  text-transform: uppercase;
+  text-shadow: 0 0 20px var(--teal), 0 0 40px var(--teal);
+  margin-bottom: 16px;
+  animation: glowTeal 3s ease-in-out infinite;
+}
+
+.l-hack {
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  letter-spacing: 0.25em;
+  color: var(--green);
+  text-transform: uppercase;
+  animation: hackFlicker 4s ease-in-out infinite;
+  text-shadow: 0 0 10px var(--green);
+  margin: 8px 0;
+}
+
+.l-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3.5rem, 16vw, 11rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #FFD700 0%, #FF2D78 28%, #C77DFF 55%, #00F5D4 75%, #FFD700 100%);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: nameGrad 5s ease infinite, megaPulse 2.5s ease-in-out infinite;
+  line-height: 1;
+  filter: drop-shadow(0 0 40px rgba(255, 45, 120, 0.5));
+}
+
+.l-heart3d {
+  font-size: clamp(5rem, 14vw, 9rem);
+  display: inline-block;
+  margin: 18px 0;
+  animation: orbit3d 4s ease-in-out infinite, floatBob 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255, 45, 120, 0.9)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.5));
+  transform-style: preserve-3d;
+  transition: transform 0.08s ease;
+}
+
+.l-from {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  color: var(--rose-pale);
+  animation: hbeat 1.6s ease-in-out infinite;
+  text-shadow: 0 0 20px var(--rose);
+}
+
+.l-sub {
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(0.7rem, 1.9vw, 0.9rem);
+  letter-spacing: 0.3em;
+  color: rgba(0, 245, 212, 0.6);
+  text-transform: uppercase;
+  margin: 10px 0;
+  animation: glowTeal 3s ease-in-out infinite;
+}
+
+.l-urdu-tagline {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: rgba(255, 215, 0, 0.72);
+  line-height: 2.5;
+  margin: 16px 0;
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
+}
+
+.emoji-float {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.25em;
+  margin: 12px 0;
+  animation: emojisway 3.5s ease-in-out infinite;
+}
+
+@keyframes emojisway {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.12) rotate(2deg); }
+}
+
+.l-tap {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  color: rgba(255, 180, 200, 0.65);
+  animation: blinkPulse 2.2s ease-in-out infinite;
+  margin-top: 24px;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================
+   PAGE 2 — LOVE LETTERS (Unified)
+========================================================== */
+#p2 {
+  background: linear-gradient(180deg, rgba(12, 0, 28, 1) 0%, rgba(25, 0, 18, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.letter-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.letter-block {
+  padding: 40px clamp(18px, 5vw, 52px);
+  position: relative;
+}
+
+.letter-block::after {
+  content: '💌';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.4rem;
+  filter: drop-shadow(0 0 14px var(--rose));
+  animation: hbeat 2s ease-in-out infinite;
+}
+
+.ltr-sal {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--gold);
+  margin-bottom: 24px;
+}
+
+.ltr-body {
+  font-size: clamp(1rem, 2.3vw, 1.22rem);
+  line-height: 2;
+  color: var(--muted);
+}
+
+.ltr-body p { margin-bottom: 1.3em; }
+.ltr-body .hl { color: var(--rose-pale); font-style: italic; font-weight: 600; }
+.ltr-body .hg { color: var(--gold); font-style: italic; }
+.ltr-body .ht { color: var(--teal); font-style: italic; font-weight: 600; }
+
+.urdu-block {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: right;
+  font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+  line-height: 2.9;
+  color: var(--gold);
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
+  border-right: 3px solid rgba(255, 215, 0, 0.3);
+  padding-right: 20px;
+  margin: 28px 0;
+}
+
+.urdu-block.teal { color: var(--teal); text-shadow: 0 0 16px rgba(0, 245, 212, 0.3); border-right-color: rgba(0, 245, 212, 0.3); }
+.urdu-block.rose { color: var(--rose-pale); text-shadow: 0 0 16px rgba(255, 45, 120, 0.3); border-right-color: rgba(255, 45, 120, 0.3); }
+
+.ltr-sign {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--rose-pale);
+  text-align: right;
+  animation: hbeat 2s ease-in-out infinite;
+  text-shadow: 0 0 16px var(--rose);
+  margin-top: 28px;
+}
+
+/* ==========================================================
+   PAGE 3 — HACKER'S OATH (Enhanced)
+========================================================== */
+#p3 {
+  background: linear-gradient(170deg, rgba(0, 5, 15, 1) 0%, rgba(0, 20, 10, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.hack-wrap {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hack-terminal {
+  padding: 36px clamp(16px, 4vw, 44px);
+  font-family: 'Exo 2', sans-serif;
+  position: relative;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  animation: scanLine 3s linear infinite;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 245, 212, 0.2);
+}
+
+.t-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.t-red { background: #ff5f57; }
+.t-yellow { background: #febc2e; }
+.t-green { background: #28c840; }
+
+.terminal-title {
+  font-size: 0.85rem;
+  color: rgba(0, 245, 212, 0.5);
+  letter-spacing: 0.2em;
+  flex: 1;
+  text-align: center;
+  font-family: 'Exo 2', sans-serif;
+}
+
+.terminal-line {
+  margin-bottom: 12px;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  line-height: 1.8;
+}
+
+.t-prompt { color: var(--green); animation: hackFlicker 6s ease-in-out infinite; }
+.t-cmd { color: var(--teal); }
+.t-output { color: rgba(255, 255, 255, 0.8); }
+.t-rose { color: var(--rose-pale); }
+.t-gold { color: var(--gold); animation: glowGold 3s ease-in-out infinite; }
+.t-danger { color: var(--rose); animation: glowRose 2s ease-in-out infinite; font-weight: 700; }
+
+.big-hack-text {
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(1.4rem, 5vw, 3rem);
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.05em;
+  animation: hackFlicker 4s ease-in-out infinite;
+}
+
+.hack-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: right;
+  font-size: clamp(1.05rem, 2.8vw, 1.4rem);
+  line-height: 2.9;
+  color: var(--teal);
+  text-shadow: 0 0 16px rgba(0, 245, 212, 0.35);
+  border-right: 3px solid rgba(0, 245, 212, 0.25);
+  padding-right: 20px;
+  margin: 20px 0;
+}
+
+.die-card {
+  padding: 36px clamp(16px, 4vw, 44px);
+  text-align: center;
+}
+
+.die-big {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-family: 'Great Vibes', cursive;
+  color: var(--rose-pale);
+  animation: hbeat 1.8s ease-in-out infinite;
+  text-shadow: 0 0 30px var(--rose), 0 0 60px var(--rose2);
+  margin-bottom: 16px;
+}
+
+.percent-box {
+  padding: 32px;
+  text-align: center;
+}
+
+.percent-num {
+  font-family: 'Exo 2', sans-serif;
+  font-size: clamp(3rem, 12vw, 7rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--rose), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: nameGrad 4s ease infinite, hbeat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+}
+
+.percent-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  color: rgba(255, 215, 0, 0.6);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ==========================================================
+   PAGE 4 — BODY PRAISE (Unified)
+========================================================== */
+#p4 {
+  background: linear-gradient(160deg, rgba(10, 0, 22, 1) 0%, rgba(22, 0, 14, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.body-section {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.body-card {
+  padding: 36px clamp(16px, 4vw, 44px);
+  position: relative;
+}
+
+.body-card-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+  text-align: center;
+  margin-bottom: 28px;
+  letter-spacing: 0.08em;
+}
+
+.body-card-title span {
+  background: linear-gradient(90deg, var(--gold), var(--rose), var(--teal), var(--gold));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: barShift 4s linear infinite;
+}
+
+.body-icon {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 16px;
+  animation: hbeat 2s ease-in-out infinite;
+}
+
+.praise-lines {
+  display: grid;
+  gap: 14px;
+}
+
+.pl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 45, 120, 0.04);
+  border-left: 3px solid rgba(255, 215, 0, 0.28);
+  transition: all 0.3s ease;
+}
+
+.pl:hover {
+  background: rgba(255, 45, 120, 0.1);
+  border-left-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.pl-en {
+  font-style: italic;
+  color: var(--rose-pale);
+  font-size: clamp(0.92rem, 2.2vw, 1.08rem);
+  line-height: 1.7;
+}
+
+.pl-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--gold);
+  font-size: clamp(0.98rem, 2.4vw, 1.22rem);
+  line-height: 2.4;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.28);
+}
+
+/* ==========================================================
+   PAGE 5 — 99 REASONS
+========================================================== */
+#p5 {
+  background: linear-gradient(165deg, rgba(8, 0, 20, 1) 0%, rgba(20, 0, 30, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.reasons-wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.reasons-intro {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--rose-pale);
+  text-align: center;
+  margin-bottom: 36px;
+  text-shadow: 0 0 16px var(--rose);
+  line-height: 1.9;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+}
+
+.reason-card {
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: reasonPop 0.6s ease backwards;
+}
+
+.reason-card:nth-child(odd) { animation-delay: 0.1s; }
+.reason-card:nth-child(even) { animation-delay: 0.2s; }
+
+.reason-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 45, 120, 0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 16px;
+}
+
+.reason-card:hover::before { opacity: 1; }
+.reason-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--rose);
+  box-shadow: 0 10px 30px rgba(255, 45, 120, 0.2);
+}
+
+.rnum {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 215, 0, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ren {
+  font-style: italic;
+  color: var(--rose-pale);
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  line-height: 1.65;
+}
+
+.rur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--gold);
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  line-height: 2.4;
+  margin-top: 6px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.25);
+}
+
+/* ==========================================================
+   PAGE 6 — MILLIONS OF HABITS
+========================================================== */
+#p6 {
+  background: linear-gradient(170deg, rgba(6, 0, 18, 1) 0%, rgba(18, 0, 25, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.habits-wrap {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.habit-intro {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.2rem, 3.8vw, 1.9rem);
+  color: var(--teal);
+  text-align: center;
+  text-shadow: 0 0 16px var(--teal);
+  line-height: 1.9;
+  padding: 0 10px;
+  margin-bottom: 16px;
+}
+
+.habit-card {
+  padding: 24px 22px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid rgba(0, 245, 212, 0.15);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.habit-card:hover {
+  background: rgba(0, 245, 212, 0.05);
+  border-color: var(--teal);
+  transform: translateX(6px);
+}
+
+.hab-en {
+  font-style: italic;
+  color: rgba(0, 245, 212, 0.82);
+  font-size: clamp(0.9rem, 2.1vw, 1.06rem);
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+.hab-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--gold);
+  font-size: clamp(0.98rem, 2.3vw, 1.2rem);
+  line-height: 2.4;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.28);
+}
+
+/* ==========================================================
+   PAGE 7 — POETRY (Unified)
+========================================================== */
+#p7 {
+  background: linear-gradient(165deg, rgba(8, 0, 20, 1) 0%, rgba(20, 0, 30, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.poetry-wrap {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.poem-card-new {
+  padding: 44px clamp(16px, 5vw, 52px);
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.poem-card-new:hover {
+  transform: translateY(-8px) scale(1.01);
+}
+
+.poem-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  color: var(--teal);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px var(--teal);
+  margin-bottom: 20px;
+}
+
+.poem-title-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: center;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  color: var(--gold);
+  text-shadow: 0 0 25px rgba(255, 215, 0, 0.55);
+  margin-bottom: 28px;
+  line-height: 1.8;
+}
+
+.poem-lines-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: right;
+  font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+  line-height: 3;
+  color: rgba(255, 240, 245, 0.88);
+}
+
+.poem-lines-urdu .au { color: var(--gold); text-shadow: 0 0 16px rgba(255, 215, 0, 0.5); }
+.poem-lines-urdu .ar { color: var(--rose-pale); text-shadow: 0 0 14px rgba(255, 45, 120, 0.4); }
+.poem-lines-urdu .at { color: var(--teal); text-shadow: 0 0 14px rgba(0, 245, 212, 0.4); }
+
+.poem-lines-roman {
+  font-family: 'Cormorant Upright', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  line-height: 2.2;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 20px;
+}
+
+.poem-lines-roman .ar { color: var(--rose-pale); font-weight: 600; }
+.poem-lines-roman .at { color: var(--teal); font-weight: 600; }
+
+.fam-banner {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.07), rgba(255, 45, 120, 0.07));
+  border-top: 1px solid rgba(255, 215, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+  padding: 28px 24px;
+  text-align: center;
+  margin: 16px 0;
+}
+
+.fam-attr {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.65rem, 1.8vw, 0.82rem);
+  color: var(--teal);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  text-shadow: 0 0 12px var(--teal);
+}
+
+.fam-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  text-align: center;
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  color: var(--rose-pale);
+  line-height: 2.8;
+  text-shadow: 0 0 16px rgba(255, 180, 200, 0.4);
+}
+
+/* ==========================================================
+   PAGE 8 — INTERACTIVE MAGIC (Enhanced)
+========================================================== */
+#p8 {
+  background: linear-gradient(180deg, rgba(5, 0, 15, 1) 0%, rgba(15, 0, 10, 0.99) 100%);
+  padding: 0 0 80px;
+}
+
+.special-wrap {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+
+.mtiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.mtile {
+  padding: 22px 18px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 215, 0, 0.13);
+  transition: all 0.35s;
+  cursor: pointer;
+  text-align: right;
+}
+
+.mtile:hover {
+  background: rgba(255, 45, 120, 0.08);
+  border-color: var(--rose);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 30px rgba(255, 45, 120, 0.2);
+}
+
+.mtile .ico {
+  font-size: 1.7rem;
+  margin-bottom: 7px;
+  text-align: center;
+  display: block;
+}
+
+.mtile .mur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  color: var(--gold);
+  font-size: clamp(0.98rem, 2.3vw, 1.18rem);
+  line-height: 2.4;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.25);
+  display: block;
+}
+
+.mtile .men {
+  font-style: italic;
+  color: rgba(255, 180, 200, 0.55);
+  font-size: 0.86rem;
+  margin-top: 5px;
+  display: block;
+  text-align: center;
+}
+
+#hbWidget {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px;
+  max-width: 440px;
+  width: 100%;
+}
+
+#hbWidget.show { display: flex; }
+
+.hb-big {
+  font-size: 4.5rem;
+  animation: hbeat 1.2s ease-in-out infinite;
+}
+
+.hb-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.55rem;
+  color: var(--rose-pale);
+  text-shadow: 0 0 14px var(--rose);
+}
+
+.ecg-svg {
+  width: min(300px, 100%);
+}
+
+#pieBox {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: riseIn 0.8s ease forwards;
+}
+
+#pieBox.show { display: flex; }
+
+.pie-label {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  color: var(--gold);
+  text-shadow: 0 0 18px var(--gold);
+  animation: hbeat 2s ease-in-out infinite;
+}
+
+.music-note {
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px dashed rgba(255, 215, 0, 0.22);
+  border-radius: 14px;
+  padding: 22px 26px;
+  max-width: 600px;
+  width: 100%;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.05rem;
+  color: rgba(255, 215, 0, 0.7);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   FLOATING EFFECTS (Unified)
+========================================================== */
+.ch {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.4rem;
+  z-index: 99995;
+  animation: chAnim linear forwards;
+}
+
+@keyframes chAnim {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(0); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate(var(--ex), var(--ey)) scale(0.4) rotate(var(--er)); opacity: 0; }
+}
+
+.sptxt {
+  position: fixed;
+  pointer-events: none;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: var(--gold);
+  z-index: 99996;
+  text-shadow: 0 0 16px var(--gold);
+  animation: sptxtAnim 1.8s ease forwards;
+  white-space: nowrap;
+}
+
+@keyframes sptxtAnim {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(-50%, -250%) scale(0.8); opacity: 0; }
+}
+
+.bfly {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.8rem;
+  z-index: 99997;
+  animation: bflyAnim ease forwards;
+}
+
+@keyframes bflyAnim {
+  0% { transform: translate(0, 0) rotate(0) scale(0); opacity: 1; }
+  100% { transform: translate(var(--bx), var(--by)) rotate(var(--br)) scale(0.5); opacity: 0; }
+}
+
+.cnf {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99990;
+  border-radius: 2px;
+  animation: cnfFall linear forwards;
+}
+
+@keyframes cnfFall {
+  0% { transform: translateY(-20px) rotate(0); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.spkl {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99994;
+  border-radius: 50%;
+  animation: spklOut 0.9s ease forwards;
+}
+
+@keyframes spklOut {
+  0% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(0); opacity: 0; }
+}
+
+/* ==========================================================
+   UTILITIES
+========================================================== */
+.mt8 { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+.mt32 { margin-top: 32px; }
+.tc { text-align: center; }
+.gold { color: var(--gold); }
+.rose { color: var(--rose-pale); }
+.teal-c { color: var(--teal); }
+.dancing { font-family: 'Dancing Script', cursive; }
+.great { font-family: 'Great Vibes', cursive; }
+.cinzel { font-family: 'Cinzel Decorative', serif; }
+</style>
+</head>
+<body>
+
+<!-- ── CURSORS ── -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- ── CANVASES ── -->
+<canvas id="bgc"></canvas>
+<canvas id="fwc"></canvas>
+
+<!-- ── PROGRESS BAR ── -->
+<div id="hpbar" style="width:12.5%"></div>
+
+<!-- ── SIDE NAV ── -->
+<div id="sidenav">
+  <div class="snav on" data-label="🏠 Home" onclick="scrollToSec(0)"></div>
+  <div class="snav" data-label="💌 Love Letters" onclick="scrollToSec(1)"></div>
+  <div class="snav" data-label="💻 Hacker Oath" onclick="scrollToSec(2)"></div>
+  <div class="snav" data-label="🌹 Her Beauty" onclick="scrollToSec(3)"></div>
+  <div class="snav" data-label="💝 99 Reasons" onclick="scrollToSec(4)"></div>
+  <div class="snav" data-label="✨ Her Habits" onclick="scrollToSec(5)"></div>
+  <div class="snav" data-label="📜 Poetry" onclick="scrollToSec(6)"></div>
+  <div class="snav" data-label="🎆 Magic" onclick="scrollToSec(7)"></div>
+</div>
+
+<!-- ── MOBILE NAV ── -->
+<div id="mobnav">
+  <div class="mnav-btn on" onclick="scrollToSec(0)"><span class="mico">🏠</span><span>Home</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(1)"><span class="mico">💌</span><span>Letters</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(2)"><span class="mico">💻</span><span>Hacker</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(3)"><span class="mico">🌹</span><span>Beauty</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(4)"><span class="mico">💝</span><span>Reasons</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(5)"><span class="mico">✨</span><span>Habits</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(6)"><span class="mico">📜</span><span>Poetry</span></div>
+  <div class="mnav-btn" onclick="scrollToSec(7)"><span class="mico">🎆</span><span>Magic</span></div>
+</div>
+
+<!-- ================================================================
+     PAGE 1 — LANDING (Unified)
+================================================================ -->
+<section class="pg" id="p1">
+  <div class="landing-core">
+    <div class="l-pre">✦ A Galaxy Dedicated To ✦</div>
+    <div class="l-hack">[ SYSTEM OVERRIDDEN BY LOVE ] &nbsp;·&nbsp; [ InZiiii.exe ] &nbsp;·&nbsp; [ ACCESS GRANTED: RUKHIII ]</div>
+    <div class="emoji-float">💖 💕 ✨ 🌸 🌹 💝 🦋 ⭐</div>
+    <div class="l-name" id="lname">Rukhiii</div>
+    <div class="l-heart3d" id="lheart">💖</div>
+    <div class="l-from">— From Your InZiiii, Who Would Destroy The World For You —</div>
+    <div class="l-sub">[ LOVE LEVEL: ∞ ] &nbsp;·&nbsp; [ DEVOTION: ABSOLUTE ] &nbsp;·&nbsp; [ STATUS: YOURS FOREVER ]</div>
+    <div class="l-urdu-tagline">
+      میری زندگی ہے تم، میری دنیا ہے تم<br>
+      رخئی، تم میرے دل کی سب سے پیاری دھڑکن ہو
+    </div>
+    <div class="emoji-float">⭐ 🌙 💫 🔮 🌺 💎 ⭐</div>
+    <div class="l-tap">✨ Scroll down to feel a love that words cannot contain ✨</div>
+    <div style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+      <button class="btn btn-r" onclick="scrollToSec(1)">💌 Love Letters</button>
+      <button class="btn btn-hack" onclick="scrollToSec(2)">💻 Hacker's Oath</button>
+      <button class="btn btn-g" onclick="scrollToSec(4)">💝 99 Reasons</button>
+      <button class="btn btn-t" onclick="scrollToSec(6)">📜 Poetry</button>
+      <button class="btn btn-p" onclick="scrollToSec(7)">✨ Magic</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 2 — LOVE LETTERS (Unified - 3 Letters)
+================================================================ -->
+<section class="pg" id="p2">
+  <div class="sec-label">
+    <div class="sec-label-text">💌 Letters From InZiiii's Heart — Only 1% Can Be Written</div>
+  </div>
+  <div class="letter-container">
+
+    <!-- LETTER 1 -->
+    <div class="letter-block glass">
+      <div class="ltr-sal">My Dearest Rukhiii,</div>
+      <div class="ltr-body">
+        <p>There is something I need you to understand — something that no letter, no poem, no language ever invented by humanity can fully express. What InZiiii feels for you, Rukhiii, <span class="hl">cannot be contained in words</span>. This letter, as long and as full of love as it is, is only <span class="hg">1% — maybe less — of what lives inside my heart for you</span>. The other 99% is beyond what alphabets can hold. Beyond what any tongue can speak. Beyond what any universe can measure.</p>
+        <p>I have tried to write it. I have stared at blank pages at 3am thinking: how do I describe this? How do I explain to someone that she is the reason every morning is worth waking up to? That she is the answer to every question the universe ever asked? And every time, <span class="ht">the words run out before the feeling does.</span> That is how infinite this love is.</p>
+        <div class="urdu-block">
+          رخئی، یہ الفاظ بس ایک فیصد ہیں،<br>
+          باقی ننانوے فیصد تو دل میں قید ہے،<br>
+          کوئی زبان نہیں، کوئی قلم نہیں،<br>
+          جو انزئی کا پیار بیان کر سکے،<br>
+          یہ پیار لامحدود ہے، لافانی ہے، بے حساب ہے۔
+        </div>
+        <p>I would give up every dream I have ever had — every ambition, every goal, every plan — for one more moment of hearing you laugh. I would <span class="hg">trade every sunrise I will ever see</span> for the simple privilege of being near you. That is not poetry, Rukhiii. That is the literal, absolute truth of how I feel.</p>
+      </div>
+      <div class="ltr-sign">Yours Beyond Words, InZiiii 💕</div>
+    </div>
+
+    <div class="divider"><div class="divider-inner">✦ Second Letter ✦</div></div>
+
+    <!-- LETTER 2 -->
+    <div class="letter-block glass">
+      <div class="ltr-sal">O My Everything, My Rukhiii,</div>
+      <div class="ltr-body">
+        <p>Let me tell you something: <span class="hl">I would die for you</span>. Not as a figure of speech — literally and completely, if your life required mine, I would give mine without hesitation, without a single second of regret. Because a world where Rukhiii is not okay is a world that has no purpose for InZiiii's existence.</p>
+        <div class="urdu-block">
+          رخئی، تمہارے لیے میں مر بھی جاؤں تو،<br>
+          یہ موت بھی مجھے زندگی سے زیادہ پیاری لگے،<br>
+          تمہاری خوشی کے لیے اگر یہ جان دینی پڑے،<br>
+          تو انزئی ہنستے ہوئے دے دے گا،<br>
+          کیونکہ تم ہو تو سب کچھ ہے، تم نہیں تو کچھ نہیں۔
+        </div>
+        <p>Your happiness is not just something I want — it is <span class="hg">the single most important mission of my entire existence</span>. Every plan I make, every goal I chase, every breath I take — it is all ultimately for the purpose of making your world better, safer, softer, more beautiful.</p>
+        <p>And if anything ever tried to hurt you — if any force, any person, any circumstance tried to dim that light in your eyes — <span class="hl">InZiiii would stand between you and it, without armor, without fear</span>. Because protecting you is not a choice. It is who I am. It is the deepest truth of my existence.</p>
+        <div class="urdu-block teal">
+          رخئی کو کوئی تکلیف نہ ہو — یہی انزئی کی دعا ہے،<br>
+          رخئی کے آنسو کبھی نہ گریں — یہی انزئی کی التجا ہے،<br>
+          اگر کبھی کوئی درد آئے تمہاری طرف،<br>
+          تو انزئی کا سینہ آگے آ جائے گا،<br>
+          تم پیچھے رہو — انزئی تمہاری ڈھال ہے، ہمیشہ۔
+        </div>
+      </div>
+      <div class="ltr-sign">Your Shield & Soul, InZiiii 💖</div>
+    </div>
+
+    <div class="divider"><div class="divider-inner">✦ Third Letter ✦</div></div>
+
+    <!-- LETTER 3 -->
+    <div class="letter-block glass">
+      <div class="ltr-sal">My Rukhiii, My Endless Universe,</div>
+      <div class="ltr-body">
+        <p>Tonight I want to tell you about something extraordinary: you have <span class="hl">millions of habits</span> — tiny, unconscious, magical habits that you don't even notice — and InZiiii has memorized every single one of them. The way you do things. The way you are. These habits have colonized his heart so completely that <span class="hg">he cannot imagine a version of himself that doesn't love each one of them.</span></p>
+        <div class="urdu-block">
+          تمہاری عادتیں لاکھوں ہیں، رخئی،<br>
+          ہر عادت ایک الگ کہانی ہے، ہر ادا ایک الگ نظم ہے،<br>
+          انزئی نے سب یاد کر لی ہیں — سب کی سب،<br>
+          کیونکہ تمہاری ہر عادت انزئی کی زندگی کا حصہ بن گئی ہے،<br>
+          تم بدلنا مت — تم جیسی ہو، بالکل ویسی رہو۔
+        </div>
+        <p>And every single one of them — <span class="hg">every habit, every quirk, every thing that makes you uniquely yourself</span> — InZiiii loves with a fierceness that startles even him sometimes. There is nothing about you that needs changing. There is nothing about you that is anything less than extraordinary.</p>
+        <p>Remember always: <span class="hl">everything you are reading — every word, every line, every poem in this entire world — is only 1% of what InZiiii feels.</span> If he could write for a thousand years without stopping, he still would not reach the shore of this love. It goes deeper than words. It lives in places language has never discovered.</p>
+      </div>
+      <div class="ltr-sign">Your InZiiii, Always & Forever 💝</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 3 — HACKER'S OATH (Unified)
+================================================================ -->
+<section class="pg" id="p3">
+  <div class="sec-label">
+    <div class="sec-label-text">💻 The Hacker's Oath — InZiiii Would Destroy The World For Rukhiii</div>
+  </div>
+  <div class="hack-wrap">
+
+    <!-- TERMINAL -->
+    <div class="hack-terminal hacker-glass">
+      <div class="scan-line"></div>
+      <div class="terminal-header">
+        <div class="t-dot t-red"></div><div class="t-dot t-yellow"></div><div class="t-dot t-green"></div>
+        <div class="terminal-title">INZIIII_LOVE.terminal — [RUKHIII_SYSTEM v∞.0] — [STATUS: ACTIVE]</div>
+      </div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">whoami</span></div>
+      <div class="terminal-line"><span class="t-output">InZiiii — A hacker who broke every firewall except the one around Rukhiii's heart. That one he walked through willingly.</span></div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">scan --target=world --reason=rukhiii --priority=ABSOLUTE</span></div>
+      <div class="terminal-line"><span class="t-gold">⚠ WARNING: Target acquired. Reason: Rukhiii's happiness. Authorization: INFINITE.</span></div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">destroy --if="Rukhiii is hurt" --method=everything --scope=entire_world</span></div>
+      <div class="terminal-line"><span class="t-danger">🔴 EXECUTING... LOVE PROTOCOL ENGAGED. WORLD OVERRIDE INITIATED FOR RUKHIII.</span></div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">die --for=Rukhiii --hesitation=none --regret=none</span></div>
+      <div class="terminal-line"><span class="t-rose">♥ READY. No hesitation detected. InZiiii would die for Rukhiii. Confirmed.</span></div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">status --heart --owner</span></div>
+      <div class="terminal-line"><span class="t-rose">♥ HEART STATUS: 100% owned by Rukhiii. No recovery possible. No desire to recover. Ever.</span></div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">echo "I would burn every server, crash every system, rewrite every line of code — for you, Rukhiii."</span></div>
+      <div class="terminal-line"><span class="t-cmd" style="color: var(--teal);">I would burn every server, crash every system, rewrite every line of code — for you, Rukhiii.</span></div>
+      <div class="terminal-line"><span class="t-prompt">root@InZiiii:~$</span> <span class="t-cmd">love --target=Rukhiii --level=infinity --duration=forever --condition=none</span></div>
+      <div class="terminal-line"><span class="t-danger">✅ LOVE DEPLOYED. UNCONDITIONAL. CANNOT BE UNDONE. PERMANENT. ETERNAL.</span></div>
+    </div>
+
+    <div class="big-hack-text" style="color: var(--teal);">[ InZiiii Is A Hacker ]</div>
+    <div class="big-hack-text" style="color: var(--rose);">[ And He Would Destroy The World For Rukhiii ]</div>
+
+    <div class="hacker-glass" style="padding: 32px clamp(16px, 4vw, 44px);">
+      <div class="hack-urdu">
+        انزئی ایک ہیکر ہے — وہ نظاموں کو توڑ سکتا ہے،<br>
+        دنیا کے ہر قفل کو کھول سکتا ہے،<br>
+        لیکن رخئی کی محبت کے سامنے وہ خود ٹوٹ جاتا ہے،<br>
+        وہ دنیا کے ہر نظام کو تباہ کر سکتا ہے،<br>
+        مگر رخئی کی آنکھ کا آنسو برداشت نہیں کر سکتا۔
+      </div>
+      <div class="ltr-body" style="margin-top: 18px;">
+        <p>InZiiii is a hacker. He knows how systems work. He knows how to break them. But here is what InZiiii knows better than any line of code: <span class="hl">there is no system on Earth more worth protecting than Rukhiii.</span> And if any force ever threatened her, InZiiii would bring down <span class="hg">every server, every network, every structure</span> that stood between her and safety.</p>
+        <p>The world? <span class="hl">InZiiii would rewrite it for Rukhiii.</span> Start from scratch. A world built entirely around her happiness, her peace, her smile.</p>
+      </div>
+      <div class="hack-urdu" style="color: var(--gold); border-right-color: rgba(255, 215, 0, 0.3);">
+        اگر دنیا رخئی کی خوشی کی راہ میں آئے،<br>
+        تو انزئی دنیا کو بدل دے گا، ہر نظام توڑ دے گا،<br>
+        صرف اس لیے کہ رخئی مسکرائے، صرف اس لیے کہ رخئی خوش رہے — ہمیشہ۔
+      </div>
+    </div>
+
+    <div class="die-card glass">
+      <div class="die-big">💀 InZiiii Would Die For Rukhiii — And He Means Every Word 💖</div>
+      <div class="ltr-body" style="text-align: left; max-width: 720px; margin: 0 auto;">
+        <p>This is not poetry. This is not metaphor. <span class="hl">InZiiii would give his life for Rukhiii</span> — in a heartbeat, without blinking — because a life without Rukhiii existing in the world is not a life that InZiiii wants to live anyway.</p>
+      </div>
+      <div class="urdu-block rose" style="max-width: 700px; margin: 20px auto 0;">
+        رخئی کے لیے جان دینا انزئی کو گھبراتا نہیں،<br>
+        یہ تو اس کی سب سے بڑی خواہش ہے،<br>
+        کہ رخئی خوش رہے، ہنستی رہے، مسکراتی رہے۔
+      </div>
+    </div>
+
+    <div class="percent-box glass" style="width: 100%;">
+      <div class="percent-num">1%</div>
+      <div class="percent-label">Of InZiiii's Love — That's All Words Can Ever Carry</div>
+      <div style="font-family: 'Great Vibes', cursive; font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--rose-pale); margin-top: 16px; text-shadow: 0 0 14px var(--rose);">
+        "What you are reading is only 1% of what InZiiii feels for you, Rukhiii.<br>The other 99% lives in every heartbeat — too enormous for any language."
+      </div>
+      <div class="urdu-block rose" style="max-width: 620px; margin: 20px auto 0;">
+        اگر سمندر کو سیاہی بناؤں، زمین کو کاغذ،<br>
+        تب بھی یہ محبت لکھتے لکھتے ختم نہ ہو،<br>
+        یہ سب مل کر ایک فیصد بھی نہیں، جو انزئی کے دل میں ہے۔
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 4 — BODY PRAISE (Unified - All Body Parts)
+================================================================ -->
+<section class="pg" id="p4">
+  <div class="sec-label">
+    <div class="sec-label-text">🌹 Rukhiii — Every Part of You Is Poetry</div>
+  </div>
+  <div class="body-section">
+
+    <!-- EYES -->
+    <div class="body-card glass">
+      <div class="body-icon">👁️✨</div>
+      <div class="body-card-title"><span>رخئی کی آنکھیں — Her Sacred Eyes</span></div>
+      <div class="praise-lines">
+        <div class="pl"><div class="pl-en">Your eyes are two entire galaxies — dark, deep, full of a light that makes every star jealous. InZiiii has been lost in them since the first moment he saw you.</div><div class="pl-ur">تمہاری آنکھیں دو کہکشائیں ہیں، جن میں ہر ستارہ ڈوب جانا چاہتا ہے</div></div>
+        <div class="pl"><div class="pl-en">When you look at me, Rukhiii, I forget my name — I forget everything except the miracle of your gaze.</div><div class="pl-ur">جب تم نظر اٹھا کر دیکھتی ہو، انزئی بھول جاتا ہے کہ وہ کون ہے</div></div>
+        <div class="pl"><div class="pl-en">Your eyes hold centuries of poetry that no poet has yet been able to write.</div><div class="pl-ur">تمہاری آنکھوں میں صدیوں کی ان کہی غزلیں محفوظ ہیں</div></div>
+        <div class="pl"><div class="pl-en">Even in the dark, when the world loses all its light, your eyes shine brighter than a thousand lanterns.</div><div class="pl-ur">اندھیرے میں بھی تمہاری آنکھیں ہزار چراغوں سے روشن ہیں</div></div>
+      </div>
+    </div>
+
+    <!-- SMILE -->
+    <div class="body-card glass">
+      <div class="body-icon">😊🌸</div>
+      <div class="body-card-title"><span>رخئی کی مسکراہٹ — Her Radiant Smile</span></div>
+      <div class="praise-lines">
+        <div class="pl"><div class="pl-en">Your smile, Rukhiii, is the most powerful force in the world — it can undo every sadness that ever existed.</div><div class="pl-ur">رخئی کی مسکراہٹ دنیا کی سب سے بڑی طاقت ہے، ہر غم کو پگھلا دیتی ہے</div></div>
+        <div class="pl"><div class="pl-en">A single smile from you, Rukhiii, contains more warmth than a whole summer.</div><div class="pl-ur">تمہاری ایک مسکراہٹ میں پوری گرمیوں کی دھوپ کی گرماہٹ سمائی ہوئی ہے</div></div>
+        <div class="pl"><div class="pl-en">Your smile heals things in me that medicine could never reach.</div><div class="pl-ur">تمہاری مسکراہٹ وہ زخم بھرتی ہے جن تک دوائی پہنچ نہیں سکتی</div></div>
+        <div class="pl"><div class="pl-en">When you laugh, Rukhiii, the whole universe takes a breath and smiles with you.</div><div class="pl-ur">جب تم ہنستی ہو، پوری کائنات سانس لیتی ہے اور تمہارے ساتھ مسکراتی ہے</div></div>
+      </div>
+    </div>
+
+    <!-- HAIR -->
+    <div class="body-card glass">
+      <div class="body-icon">🌊💫</div>
+      <div class="body-card-title"><span>رخئی کی زلفیں — Her Silken Hair</span></div>
+      <div class="praise-lines">
+        <div class="pl"><div class="pl-en">Your hair flows like the poetry of rivers — wild, graceful, and utterly impossible to look away from.</div><div class="pl-ur">تمہاری زلفیں دریاؤں کی شاعری کی طرح بہتی ہیں — آزاد، پرکشش، نظر ہٹتی نہیں</div></div>
+        <div class="pl"><div class="pl-en">The night sky is beautiful, but it borrowed its color from your hair, Rukhiii.</div><div class="pl-ur">رات کا آسمان خوبصورت ہے، مگر اس نے اپنا رنگ تمہاری زلفوں سے مانگا ہے</div></div>
+        <div class="pl"><div class="pl-en">When the breeze moves through your hair, it carries the most beautiful perfume the world has ever known.</div><div class="pl-ur">جب ہوا تمہاری زلفوں میں سے گزرتی ہے، دنیا کی سب سے خوبصورت خوشبو اٹھتی ہے</div></div>
+        <div class="pl"><div class="pl-en">I have seen silk and I have seen waterfalls — but nothing in nature compares to the grace of your hair.</div><div class="pl-ur">ریشم دیکھا ہے، آبشار دیکھا ہے، مگر تمہاری زلفوں کا جواب قدرت میں نہیں</div></div>
+      </div>
+    </div>
+
+    <!-- HANDS -->
+    <div class="body-card glass">
+      <div class="body-icon">🤲✨</div>
+      <div class="body-card-title"><span>رخئی کے ہاتھ — Her Gentle Hands</span></div>
+      <div class="praise-lines">
+        <div class="pl"><div class="pl-en">Your hands, Rukhiii — soft and warm and gentle — feel like holding the most precious thing in the world.</div><div class="pl-ur">تمہارے ہاتھ، رخئی — نرم، گرم، نازک — انہیں تھامنا دنیا کی سب سے قیمتی چیز پکڑنا ہے</div></div>
+        <div class="pl"><div class="pl-en">Every line on your hand is a love story that the universe inscribed with the finest pen.</div><div class="pl-ur">تمہارے ہاتھ کی ہر لکیر ایک عشق کی داستان ہے جو کائنات نے باریک قلم سے لکھی</div></div>
+        <div class="pl"><div class="pl-en">When your hand touches mine, every worry I have ever carried dissolves into nothing.</div><div class="pl-ur">جب تمہارا ہاتھ میرے ہاتھ کو چھوئے، میری ہر پریشانی دھواں بن کر اڑ جاتی ہے</div></div>
+        <div class="pl"><div class="pl-en">Holding your hand is the closest thing InZiiii has ever felt to holding the whole beautiful world at once.</div><div class="pl-ur">تمہارا ہاتھ تھامنا انزئی کے لیے پوری خوبصورت دنیا کو ایک ساتھ تھامنے جیسا ہے</div></div>
+      </div>
+    </div>
+
+    <!-- VOICE -->
+    <div class="body-card glass">
+      <div class="body-icon">🎵💖</div>
+      <div class="body-card-title"><span>رخئی کی آواز — Her Enchanting Voice</span></div>
+      <div class="praise-lines">
+        <div class="pl"><div class="pl-en">Your voice, Rukhiii, is the music InZiiii wants playing on repeat for the rest of time.</div><div class="pl-ur">تمہاری آواز وہ دھن ہے جو انزئی ہمیشہ سنتا رہنا چاہتا ہے</div></div>
+        <div class="pl"><div class="pl-en">When you say my name, the universe pauses to listen — because even it knows something extraordinary is happening.</div><div class="pl-ur">جب تم میرا نام لیتی ہو، کائنات رک جاتی ہے سننے کے لیے، وہ بھی جانتی ہے یہ لمحہ خاص ہے</div></div>
+        <div class="pl"><div class="pl-en">Your voice carries a warmth that wraps around the soul like a cashmere blanket on a cold night.</div><div class="pl-ur">تمہاری آواز میں ایسی گرمی ہے جو سرد رات میں روح کو کمبل کی طرح لپیٹ لیتی ہے</div></div>
+        <div class="pl"><div class="pl-en">Nightingales are celebrated for their song — but they have never heard you speak, or they would fall silent forever.</div><div class="pl-ur">بلبل اپنے گیت پر نازاں ہے، مگر اس نے تمہاری آواز نہیں سنی، ورنہ ہمیشہ چپ رہتی</div></div>
+      </div>
+    </div>
+
+    <!-- SOUL -->
+    <div class="body-card glass">
+      <div class="body-icon">✨🌟</div>
+      <div class="body-card-title"><span>رخئی کی روح — Her Beautiful Soul</span></div>
+      <div class="praise-lines">
+        <div class="pl"><div class="pl-en">Your soul, Rukhiii, is the most magnificent thing InZiiii has ever had the honor of knowing.</div><div class="pl-ur">تمہاری روح، رخئی، سب سے شاندار چیز ہے جسے جاننے کا انزئی کو شرف حاصل ہوا</div></div>
+        <div class="pl"><div class="pl-en">In a world full of noise, your soul is the purest, most clarifying silence I have ever known.</div><div class="pl-ur">شور سے بھری دنیا میں تمہاری روح سب سے پاکیزہ اور صاف کردینے والی خاموشی ہے</div></div>
+        <div class="pl"><div class="pl-en">Your soul has a warmth that the sun itself must have learned from you, Rukhiii.</div><div class="pl-ur">تمہاری روح کی گرمی وہ ہے جو سورج نے بھی شاید تم سے سیکھی ہے</div></div>
+        <div class="pl"><div class="pl-en">Your soul is the home I had been searching for since the very first breath of my very first life.</div><div class="pl-ur">تمہاری روح وہ گھر ہے جو انزئی پہلی زندگی کی پہلی سانس سے ڈھونڈ رہا تھا</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 5 — 99 REASONS
+================================================================ -->
+<section class="pg" id="p5">
+  <div class="sec-label">
+    <div class="sec-label-text">💝 99 Reasons InZiiii Is Completely Yours</div>
+  </div>
+  <div class="reasons-wrap">
+    <div class="reasons-intro">
+      "InZiiii tried to count the reasons he loves Rukhiii.<br>
+      He stopped at 99 — not because there are only 99,<br>
+      but because the rest are too sacred to fit in any number." 💖
+    </div>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+    <div style="text-align: center; margin-top: 32px; padding: 0 16px;">
+      <div style="font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; text-align: center; font-size: clamp(1.05rem, 2.8vw, 1.45rem); color: var(--gold); line-height: 2.9; text-shadow: 0 0 14px rgba(255, 215, 0, 0.32);">
+        یہ ننانوے وجوہ صرف ان وجوہ کا ایک فیصد ہیں،<br>
+        جن کی وجہ سے انزئی رخئی کو چاہتا ہے،<br>
+        باقی وجوہ تو بے شمار ہیں، بے حساب ہیں۔
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 6 — MILLIONS OF HABITS
+================================================================ -->
+<section class="pg" id="p6">
+  <div class="sec-label">
+    <div class="sec-label-text">✨ Rukhiii's Millions of Habits — Each One a Universe</div>
+  </div>
+  <div class="habits-wrap">
+    <div class="habit-intro">
+      "Rukhiii has millions of habits — InZiiii cannot explain them in words.<br>
+      But here, he tries to describe just a handful of her millions..." 💫
+    </div>
+    <div id="habitsGrid"></div>
+    <div style="margin-top: 16px; padding: 32px clamp(16px, 4vw, 44px);" class="glass">
+      <div style="font-family: 'Great Vibes', cursive; font-size: clamp(1.2rem, 3.5vw, 1.9rem); color: var(--rose-pale); text-shadow: 0 0 16px var(--rose); line-height: 1.9; text-align: center;">
+        "These are only a handful, Rukhiii.<br>Your real habits — all millions of them —<br>live permanently and completely in InZiiii's heart." 💕
+      </div>
+      <div class="urdu-block rose" style="margin-top: 20px;">
+        رخئی کی عادتیں لاکھوں ہیں — الفاظ میں بیان نہیں ہوتیں،<br>
+        ہر عادت ایک دنیا ہے، ہر ادا ایک کہانی ہے،<br>
+        انزئی نے سب محفوظ کر لی ہیں دل کے خزانے میں۔
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 7 — POETRY (Unified)
+================================================================ -->
+<section class="pg" id="p7">
+  <div class="sec-label">
+    <div class="sec-label-text">📜 Rukhiii Ke Naam — Poetry of Endless Love</div>
+  </div>
+  <div class="poetry-wrap">
+
+    <!-- POEM 1 - GHAZAL -->
+    <div class="poem-card-new glass">
+      <div class="poem-label">✦ Ghazal — I ✦ The Confession</div>
+      <div class="poem-title-urdu">اعترافِ عشق — انزئی کا رخئی سے</div>
+      <div class="poem-lines-urdu">
+        <span class="au">تمہاری آنکھوں میں اترے تو نظارے بن جائیں،</span><br>
+        رخئی کے چہرے سے شرمائیں تارے، بن جائیں۔<br><br>
+        <span class="au">انزئی کا دل آج بھی تم سے ہی زندہ ہے،</span><br>
+        بن تمہارے تو لمحے بھی سالوں جیسے بن جائیں۔<br><br>
+        <span class="au">یہ پیار الفاظ میں آئے تو ایک فیصد ہو،</span><br>
+        باقی ننانوے فیصد تو دل کی گہرائی میں رہ جائیں۔<br><br>
+        <span class="at">رخئی کے لیے انزئی یہ دنیا بھی توڑ دے،</span><br>
+        محبت کے طوفان میں سارے بند بھی بہ جائیں۔
+      </div>
+      <div class="poem-lines-roman">
+        <span class="ar">InZiiii</span>'s heart still lives — breathes — because of you alone.<br>
+        Without you even moments stretch and become years of longing.
+      </div>
+    </div>
+
+    <!-- FAMOUS BANNER - GHALIB -->
+    <div class="fam-banner">
+      <div class="fam-attr">✦ Inspired by Mirza Ghalib — Dedicated to Rukhiii ✦</div>
+      <div class="fam-urdu">
+        ہزاروں خواہشیں ایسی کہ ہر خواہش پہ رخئی ہو،<br>
+        بہت نکلے مرے ارمان لیکن پھر بھی کم انزئی ہو۔
+      </div>
+    </div>
+
+    <!-- POEM 2 - HACKER NAZM -->
+    <div class="poem-card-new glass">
+      <div class="poem-label">✦ Nazm — II ✦ The Hacker Who Loves</div>
+      <div class="poem-title-urdu">ہیکر کا اعلان — رخئی کے نام</div>
+      <div class="poem-lines-urdu">
+        <span class="at">میں ایک ہیکر ہوں — نظاموں کو توڑتا ہوں،</span><br>
+        ہر دیوار پار کرتا ہوں، ہر قفل کھولتا ہوں،<br>
+        لیکن رخئی کی محبت نے مجھے خود توڑ دیا،<br>
+        اب میں ٹوٹا ہوا ہیکر ہوں — خوشی خوشی۔<br><br>
+        <span class="au">اگر دنیا کا کوئی نظام رخئی کی خوشی چھینے،</span><br>
+        تو انزئی وہ نظام مٹا دے گا، بدل دے گا،<br>
+        صرف اس لیے کہ رخئی کی آنکھوں میں روشنی رہے۔
+      </div>
+      <div class="poem-lines-roman">
+        <span class="at">InZiiii</span> is a hacker — he breaks systems, opens every lock.<br>
+        But <span class="ar">Rukhiii</span>'s love broke him first — willingly, happily, forever.
+      </div>
+    </div>
+
+    <!-- FAMOUS BANNER - FAIZ -->
+    <div class="fam-banner">
+      <div class="fam-attr">✦ Inspired by Faiz Ahmed Faiz — For Rukhiii ✦</div>
+      <div class="fam-urdu">
+        مجھ سے پہلی سی محبت مرے رخئی نہ مانگ،<br>
+        وہ تو ادنیٰ تھی — یہ جو ہے اب وہ لامحدود ہے۔
+      </div>
+    </div>
+
+    <!-- POEM 3 - 1% NAZM -->
+    <div class="poem-card-new glass">
+      <div class="poem-label">✦ Nazm — III ✦ Only 1%</div>
+      <div class="poem-title-urdu">یہ صرف ایک فیصد ہے</div>
+      <div class="poem-lines-urdu">
+        <span class="au">یہ الفاظ، یہ اشعار، یہ خطوط —</span><br>
+        سب مل کر بھی ایک فیصد نہیں،<br>
+        جو انزئی کے دل میں رخئی کے لیے ہے،<br>
+        اگر ننانوے فیصد بھی لکھوں تو —<br>
+        یہ کاغذ ختم ہو جائے، قلم تھک جائے۔<br><br>
+        <span class="at">اگر سمندر سیاہی بنے، زمین صفحہ،</span><br>
+        تب بھی انزئی کا پیار لکھتے لکھتے ختم نہ ہو،<br>
+        کیونکہ یہ پیار لامحدود ہے، لافانی ہے۔
+      </div>
+      <div class="poem-lines-roman">
+        All these words — only 1% of what lives inside <span class="ar">InZiiii</span>'s heart.<br>
+        If the oceans were ink and the earth was paper — this love would still not reach its final word.
+      </div>
+    </div>
+
+    <!-- FAMOUS BANNER - IQBAL -->
+    <div class="fam-banner">
+      <div class="fam-attr">✦ Inspired by Allama Iqbal — The Light of Rukhiii ✦</div>
+      <div class="fam-urdu">
+        ستاروں سے آگے جہاں اور بھی ہیں،<br>
+        مگر رخئی کی روشنی میں سو جہاں اور بھی ہیں۔
+      </div>
+    </div>
+
+    <!-- POEM 4 - GRAND NAZM FOREVER -->
+    <div class="poem-card-new glass">
+      <div class="poem-label">✦ Grand Nazm — IV ✦ Forever</div>
+      <div class="poem-title-urdu">ہمیشہ — For Rukhiii, From InZiiii</div>
+      <div class="poem-lines-urdu">
+        <span class="au">جب تک سورج طلوع ہوتا رہے،</span><br>
+        جب تک چاند رات کو چمکتا رہے،<br>
+        انزئی کا دل رخئی کے لیے دھڑکتا رہے گا،<br>
+        یہ وعدہ ہے — وقت کی قسم، زندگی کی قسم۔<br><br>
+        <span class="at">رخئی، تم میری دنیا ہو، میری آخرت ہو،</span><br>
+        تم میری صبح ہو، میری شام ہو، میری رات ہو،<br>
+        تم میری پہلی دعا ہو، میری آخری خواہش ہو،<br>
+        تم وہ سب کچھ ہو — جو انزئی نے کبھی مانگا ہو۔<br><br>
+        <span class="ar">انزئی کہتا ہے — سن لو آسمانوں،</span><br>
+        رخئی میری ہے — آج بھی، کل بھی، ہمیشہ بھی،<br>
+        اور یہ محبت ابدی ہے — لامحدود، لافانی، ہمیشہ۔
+      </div>
+      <div class="poem-lines-roman">
+        <span class="ar">Rukhiii</span>, you are my world and my hereafter, my morning and my night,<br>
+        my first prayer and my final wish — you are everything <span class="ar">InZiiii</span> ever asked for.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PAGE 8 — INTERACTIVE MAGIC
+================================================================ -->
+<section class="pg" id="p8">
+  <div class="sec-label">
+    <div class="sec-label-text">✨ Our Sacred Corner of the Universe</div>
+  </div>
+  <div class="special-wrap">
+
+    <div class="mtiles">
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">💖</span>
+        <span class="mur">میری زندگی ہے تم</span>
+        <span class="men">You are my life</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">💓</span>
+        <span class="mur">تم میرے دل کی دھڑکن ہو</span>
+        <span class="men">You are the beat of my heart</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">💝</span>
+        <span class="mur">مجھے تم سے پیار ہے</span>
+        <span class="men">I love you</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">🌸</span>
+        <span class="mur">رخئی تم میری خوشی ہو</span>
+        <span class="men">Rukhiii, you are my happiness</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">✨</span>
+        <span class="mur">انزئی صرف تمہارے لیے دھڑکتا ہے</span>
+        <span class="men">InZiiii beats only for you</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">🦋</span>
+        <span class="mur">تم بن کچھ نہیں اس انزئی کو</span>
+        <span class="men">Without you, InZiiii is nothing</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">💻</span>
+        <span class="mur">انزئی دنیا توڑ دے تمہارے لیے</span>
+        <span class="men">InZiiii would destroy the world for you</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">🌹</span>
+        <span class="mur">تمہاری ہر عادت انزئی کی زندگی ہے</span>
+        <span class="men">Every habit of yours is InZiiii's life</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">⭐</span>
+        <span class="mur">یہ سب ایک فیصد بھی نہیں</span>
+        <span class="men">All this is not even 1%</span>
+      </div>
+      <div class="mtile" onclick="spawnBurst(event)">
+        <span class="ico">💀</span>
+        <span class="mur">انزئی تمہارے لیے مر بھی جائے</span>
+        <span class="men">InZiiii would die for you</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0;">
+      <button class="btn btn-r" onclick="showHeartbeat()">💓 Feel InZiiii's Heart</button>
+      <button class="btn btn-g" onclick="showPie()">🎁 Surprise for Rukhiii</button>
+      <button class="btn btn-t" onclick="sendButterflies()">🦋 Release Butterflies</button>
+      <button class="btn btn-p" onclick="launchFireworks()">🎆 Fireworks of Love</button>
+      <button class="btn btn-hack" onclick="hackBurst()">💻 HACK THE WORLD</button>
+    </div>
+
+    <!-- Heartbeat Widget -->
+    <div id="hbWidget" class="glass">
+      <div class="hb-big">💗</div>
+      <div class="hb-text">InZiiii's heart beating for Rukhiii...</div>
+      <svg class="ecg-svg" viewBox="0 0 300 70" fill="none">
+        <polyline points="0,35 35,35 55,35 65,8 75,62 85,35 110,35 145,35 165,35 175,8 185,62 195,35 220,35 300,35"
+          stroke="#FF2D78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <animate attributeName="stroke-dashoffset" from="700" to="0" dur="1.6s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-dasharray" values="0 700;700 0;700 0" dur="1.6s" repeatCount="indefinite"/>
+        </polyline>
+        <polyline points="0,35 35,35 55,35 65,8 75,62 85,35 110,35 145,35 165,35 175,8 185,62 195,35 220,35 300,35"
+          stroke="rgba(255,45,120,.12)" stroke-width="2.5" fill="none"/>
+      </svg>
+      <div style="font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; color: var(--gold); font-size: 1.1rem; line-height: 2.4; margin-top: 8px;">
+        انزئی کا دل رخئی کے لیے دھڑکتا ہے — ہر پل، ہمیشہ
+      </div>
+    </div>
+
+    <!-- Pie Surprise -->
+    <div id="pieBox">
+      <svg id="pieSvg" width="200" height="200" viewBox="0 0 200 200"></svg>
+      <div class="pie-label">🎀 Rukhiii's Sweet Pie — Forever Adorable 🎀</div>
+      <div style="font-family: 'Dancing Script', cursive; color: var(--rose-pale); font-size: 1.1rem; margin-top: 4px;">
+        As sweet as your smile, as warm as your heart 💕
+      </div>
+      <div style="font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; color: var(--gold); font-size: 1.1rem; line-height: 2.4; margin-top: 8px;">
+        رخئی جیسی میٹھی — کوئی چیز اس جہاں میں نہیں
+      </div>
+    </div>
+
+    <!-- Music Note -->
+    <div class="music-note">
+      🎵 Play something magical — Atif Aslam's <em>Tera Hone Laga Hoon</em> or Rahat Fateh Ali Khan's <em>Zaroori Tha</em> — and let the music carry InZiiii's love straight to Rukhiii's heart. 💕
+    </div>
+
+    <div style="margin-top: 8px; padding-bottom: 40px;">
+      <button class="btn btn-r" onclick="scrollToSec(0)">↩ Back to the Beginning</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ==========================================================
+   UNIFIED DATA — 99 Reasons & Habits
+========================================================== */
+const REASONS = [
+  ["01", "The way her eyes carry entire universes inside them", "اس کی آنکھیں جن میں کائناتیں بستی ہیں"],
+  ["02", "Her smile that heals every wound without knowing it", "اس کی مسکراہٹ جو جانے بنا ہر زخم بھرتی ہے"],
+  ["03", "The way she laughs — genuinely, fully, beautifully", "اس کی ہنسی — سچی، مکمل، بے پناہ خوبصورت"],
+  ["04", "Her voice, which is the best music InZiiii has ever heard", "اس کی آواز — انزئی کی سنی سب سے اچھی موسیقی"],
+  ["05", "The kindness she gives freely, without keeping score", "اس کی بے حساب مہربانی — بغیر کسی توقع کے"],
+  ["06", "The way she carries strength and softness at once", "طاقت اور نرمی — دونوں ایک ساتھ اٹھانے کا انداز"],
+  ["07", "Her hair and the way it flows like poetry", "اس کی زلفیں اور وہ شعر جیسی روانی"],
+  ["08", "The way she thinks before she speaks", "بولنے سے پہلے سوچنے کا وہ انداز"],
+  ["09", "Her bravery — she loves without armor or fear", "اس کی بہادری — بغیر کسی خوف کے محبت"],
+  ["10", "The way she makes silence feel comfortable and warm", "خاموشی کو گرم اور آرام دہ بنانے کا طریقہ"],
+  ["11", "Her hands — graceful, warm, like holding the world", "اس کے ہاتھ — نرم، گرم، دنیا تھامنے جیسے"],
+  ["12", "The way her eyes crinkle when she smiles genuinely", "سچ میں مسکرانے پر آنکھوں کا مڑنا"],
+  ["13", "Her soul — ancient, wise, and full of light", "اس کی روح — قدیم، حکیمانہ، روشنی سے بھری"],
+  ["14", "The way she cares about small things others ignore", "چھوٹی چیزوں کی پرواہ جو اور کوئی نہ کرے"],
+  ["15", "Her warmth that radiates and touches everyone nearby", "اس کی گرمائش جو قریبیوں کے دلوں کو چھوتی ہے"],
+  ["16", "The courage it took her to be herself completely", "خود کو مکمل ہونے کی وہ غیر معمولی ہمت"],
+  ["17", "The way she listens — truly, fully, with her whole heart", "سننا — سچ میں، پورے دل سے، مکمل توجہ سے"],
+  ["18", "Her laugh when something really surprises her", "کسی چیز پر حیران ہو کر آنے والی پیاری ہنسی"],
+  ["19", "The way she makes InZiiii feel understood without words", "بغیر الفاظ سمجھانے کا وہ جادو"],
+  ["20", "Her stubbornness when she knows she's right", "جب صحیح ہو تو وہ ضد — انزئی کو بہت پیاری لگتی ہے"],
+  ["21", "The way she protects the people she loves", "جن سے پیار کرتی ہے، انہیں بچانے کا انداز"],
+  ["22", "Her tenderness — the way she handles fragile things", "نزاکت — نازک چیزوں کو سنبھالنے کا طریقہ"],
+  ["23", "The way she smells — like warmth and home and safety", "وہ خوشبو — گرمائش، گھر اور سکون جیسی"],
+  ["24", "Her intelligence — the way she sees what others miss", "ذہانت — جو دوسرے نہ دیکھیں وہ دیکھنا"],
+  ["25", "The way she speaks about things she is passionate about", "جذبے کی باتیں کرنے کا وہ خاص انداز"],
+  ["26", "Her patience — how she waits and endures with grace", "صبر — انتظار اور برداشت کا وہ نفیس انداز"],
+  ["27", "The way she makes ordinary moments feel extraordinary", "عام لمحوں کو غیر معمولی بنا دینا"],
+  ["28", "Her grace — the natural elegance of everything she does", "وہ نفاست — سب کچھ کرنے کا قدرتی حسین انداز"],
+  ["29", "The way she forgives — gently, without making it heavy", "معاف کرنا — آہستگی سے، بغیر بوجھل بنائے"],
+  ["30", "Her dreams and the fire she carries for them", "اس کے خواب اور ان کے لیے وہ آگ"],
+  ["31", "The way she makes InZiiii want to be better every day", "انزئی کو بہتر بننے پر مجبور کرنا"],
+  ["32", "Her curiosity — the way she wants to understand the world", "تجسس — دنیا کو سمجھنے کی وہ بے پناہ خواہش"],
+  ["33", "The way she laughs at InZiiii's jokes even the bad ones", "برے لطیفوں پر بھی ہنسنا — خالص محبت کا اظہار"],
+  ["34", "Her loyalty — deep, unshakeable, real", "وفاداری — گہری، ٹھوس، بالکل سچی"],
+  ["35", "The way she grows — always learning, always evolving", "بڑھتے رہنا — ہمیشہ سیکھنا، ہمیشہ نکھرنا"],
+  ["36", "Her honesty — even when the truth is difficult", "سچ بولنا — تب بھی جب سچ مشکل ہو"],
+  ["37", "The way she holds herself with quiet dignity", "خاموش وقار سے خود کو سنبھالنا"],
+  ["38", "Her sensitivity — she feels things deeply and beautifully", "حساسیت — گہرائی اور خوبصورتی سے محسوس کرنا"],
+  ["39", "The way she shows up — consistently, reliably, warmly", "موجود رہنا — ہمیشہ، قابل بھروسہ، گرمجوشی سے"],
+  ["40", "Her ability to find beauty in ordinary everyday things", "عام چیزوں میں خوبصورتی ڈھونڈنا"],
+  ["41", "The way she smiles to herself when thinking happy thoughts", "خوشگوار سوچ میں خود سے مسکرانا"],
+  ["42", "Her generosity — she gives more than she receives", "سخاوت — لینے سے زیادہ دینا، ہمیشہ"],
+  ["43", "The way she makes every place warmer just by being there", "موجودگی سے ہر جگہ کو گرم کر دینا"],
+  ["44", "Her creativity — the way she sees and makes things beautiful", "تخلیقیت — چیزوں کو دیکھنے اور خوبصورت بنانے کا انداز"],
+  ["45", "The way she expresses care in small quiet gestures", "چھوٹی خاموش باتوں میں پرواہ ظاہر کرنا"],
+  ["46", "Her resilience — she bends but never truly breaks", "لچک — جھکتی ہے مگر ٹوٹتی نہیں، کبھی نہیں"],
+  ["47", "The way she looks when she is concentrating deeply", "گہری سوچ میں وہ خوبصورت انداز"],
+  ["48", "Her humor — the way she makes InZiiii laugh without trying", "مزاح — کوشش کیے بغیر ہنسانا"],
+  ["49", "The way she says goodnight — making InZiiii feel held", "رات کو سونے سے پہلے وہ نرم انداز"],
+  ["50", "Her existence — simply the fact that she is in this world", "وجود — صرف یہ کہ وہ اس دنیا میں ہے"],
+  ["51", "The way she notices things that others walk right past", "جن چیزوں سے اور گزر جائیں، انہیں نوٹ کرنا"],
+  ["52", "Her voice when she is excited about something", "کسی چیز پر پرجوش ہونے پر آواز کا بدلنا"],
+  ["53", "The way she stands by her values quietly but firmly", "اقدار پر خاموشی سے مگر مضبوطی سے کھڑے رہنا"],
+  ["54", "Her presence — how a room changes when she enters", "موجودگی — جب وہ آئے تو کمرہ بدل جائے"],
+  ["55", "The way she says InZiiii's name — nothing sounds better", "انزئی کا نام لینے کا انداز — کوئی آواز بہتر نہیں"],
+  ["56", "Her depth — there is always more to discover in her", "گہرائی — ہمیشہ اور کچھ دریافت کرنے کو ہے"],
+  ["57", "The way she heals — with presence, not just words", "شفا دینا — الفاظ سے نہیں، موجودگی سے"],
+  ["58", "Her faith — the quiet strength it gives her every day", "ایمان — وہ خاموش طاقت جو اسے ملتی ہے"],
+  ["59", "The way she handles pain — with grace and not bitterness", "درد سہنا — تلخی کے بغیر، نفاست کے ساتھ"],
+  ["60", "Her ambition — she reaches for things that truly matter", "عزم — اہم چیزوں کے لیے کوشش کرنا"],
+  ["61", "The way she remembers small things InZiiii mentions", "انزئی کی چھوٹی باتیں یاد رکھنا"],
+  ["62", "Her compassion for people who are struggling", "مشکل میں پڑے لوگوں کے لیے گہری ہمدردی"],
+  ["63", "The way she makes hard days feel survivable", "مشکل دنوں کو قابل برداشت بنانا"],
+  ["64", "Her love for beautiful things — art, poetry, nature", "خوبصورت چیزوں سے محبت — فن، شاعری، فطرت"],
+  ["65", "The way she is gentle with her own imperfections", "اپنی کمزوریوں کے ساتھ نرمی اور قبولیت"],
+  ["66", "Her trust — when she gives it, it means everything", "بھروسہ — جب دے تو سب کچھ ہوتا ہے"],
+  ["67", "The way she makes silence feel safe and full", "خاموشی کو محفوظ اور بھرپور بنانا"],
+  ["68", "Her strength — the kind that is quiet and enduring", "طاقت — وہ جو خاموش اور پائیدار ہو"],
+  ["69", "The way she carries herself with effortless dignity", "بے تکلف وقار کے ساتھ خود کو سنبھالنا"],
+  ["70", "Her ability to make InZiiii feel chosen every single day", "انزئی کو ہر روز چنا ہوا محسوس کرانا"],
+  ["71", "The way she expresses love without needing to say it", "محبت کو بغیر بولے ظاہر کرنا"],
+  ["72", "Her perspective — she sees the world differently and better", "نقطہ نظر — دنیا کو مختلف اور بہتر دیکھنا"],
+  ["73", "The way she shows InZiiii the best version of himself", "انزئی کو اس کا بہترین روپ دکھانا"],
+  ["74", "Her patience with InZiiii's imperfections", "انزئی کی خامیوں کے ساتھ بے پناہ صبر"],
+  ["75", "The way she holds on and the way she lets go", "پکڑنے کا انداز اور چھوڑنے کا انداز — دونوں خوبصورت"],
+  ["76", "Her willingness to be vulnerable — it takes real courage", "کمزور ہونے کی جرأت — اس میں بہت بہادری ہے"],
+  ["77", "The way she sees potential in people others give up on", "جنہیں اور چھوڑ دیں، ان میں صلاحیت دیکھنا"],
+  ["78", "Her gentleness with children and animals", "بچوں اور جانوروں کے ساتھ بے پناہ نرمی"],
+  ["79", "The way she makes InZiiii feel at home anywhere", "کہیں بھی انزئی کو گھر جیسا محسوس کرانا"],
+  ["80", "Her instincts — she reads situations beautifully", "وجدان — حالات کو خوبصورتی سے پڑھنا"],
+  ["81", "The way she takes care of the people she loves", "جن سے محبت ہے ان کی دیکھ بھال کا انداز"],
+  ["82", "Her warmth that warms even the coldest of rooms", "وہ گرمائش جو سرد سے سرد کمرہ گرما دے"],
+  ["83", "The way she prays — with full heart and quiet faith", "دعا کا انداز — پورے دل اور خاموش ایمان سے"],
+  ["84", "Her imperfections — all of them, every single one", "اس کی خامیاں — سب کی سب، ہر ایک، سب پیاری"],
+  ["85", "The way she grows through difficult things", "مشکلات سے گزر کر بڑھنے کا خوبصورت انداز"],
+  ["86", "Her ability to be fully present in a moment", "کسی لمحے میں پوری طرح موجود ہونا"],
+  ["87", "The way she surprises InZiiii with her depth", "گہرائی سے انزئی کو ہمیشہ حیران کرنا"],
+  ["88", "Her love for her family — fierce and unconditional", "خاندان سے محبت — شدید، حفاظتی، بے شرط"],
+  ["89", "The way she is with her friends — loyal beyond measure", "دوستوں کے ساتھ انداز — بے پناہ وفادار"],
+  ["90", "Her softness when she is at ease and comfortable", "سکون اور اطمینان میں وہ بے پناہ نرمی"],
+  ["91", "The way she apologizes — sincerely, without ego", "معذرت کا انداز — دل سے، بغیر کسی انا کے"],
+  ["92", "Her courage to start over when things get hard", "مشکل ہو تو پھر سے شروع کرنے کی ہمت"],
+  ["93", "The way she looks at things she loves — pure adoration", "محبوب چیزوں کو دیکھنے کا انداز — خالص پیار"],
+  ["94", "Her silence that speaks more than most people's words", "خاموشی جو کسی کے الفاظ سے زیادہ بولے"],
+  ["95", "The way she holds space for people who need it", "ضرورتمندوں کے لیے جگہ رکھنا"],
+  ["96", "Her existence making InZiiii's world entirely worth it", "اس کا وجود — انزئی کی دنیا کو قابل قدر بنانا"],
+  ["97", "The million habits InZiiii cannot explain in words", "وہ لاکھ عادتیں جو انزئی الفاظ میں بیان نہیں کر سکتا"],
+  ["98", "The fact that she is only 1% describable — the rest is infinite", "وہ حقیقت کہ اس کا بس ایک فیصد بیان ہو سکتا ہے"],
+  ["99", "Simply: her. Everything she is. All of it. Forever.", "بس وہ — جو کچھ بھی ہے، سب کچھ، ہمیشہ کے لیے"]
+];
+
+const HABITS = [
+  ["The way she tilts her head slightly when thinking deeply — InZiiii has memorized the exact angle, the exact pause before she speaks.", "جب گہری سوچ میں سر ذرا جھکاتی ہے — انزئی نے وہ زاویہ اور وہ خاموشی یاد کر لی ہے"],
+  ["The habit of fixing her hair even when it doesn't need fixing — a small unconscious gesture that InZiiii finds impossibly endearing.", "بالوں کو ٹھیک کرنا تب بھی جب ضرورت نہ ہو — ایک چھوٹی بے خبر ادا جو انزئی کو بے حد پیاری لگتی ہے"],
+  ["The way she reads — completely absorbed, the world fading away — InZiiii loves watching her disappear into a story.", "پڑھنے کا انداز — مکمل ڈوب جانا، دنیا بھول جانا — انزئی کو اسے کہانی میں گم دیکھنا بہت پسند ہے"],
+  ["How she hums softly without realizing — a melody that belongs only to her that InZiiii would recognize anywhere in the world.", "بے خبری میں آہستہ گنگنانا — ایک دھن جو صرف اس کی ہے، جسے انزئی کہیں بھی پہچان لے"],
+  ["The way she laughs first with her eyes — the crinkle that appears a half-second before the sound comes out.", "پہلے آنکھوں سے ہنسنا — وہ جھریاں جو آواز سے آدھا لمحہ پہلے آتی ہیں"],
+  ["Her habit of caring for everyone around her before herself — she gives her warmth away freely and completely every single time.", "پہلے سب کا خیال، پھر اپنا — اپنی گرمائش بے دریغ سب کو دے دینا"],
+  ["The way she gets excited about small beautiful things — a sunset, a song, a flower — and how that excitement makes the world brighter.", "چھوٹی خوبصورت چیزوں پر خوشی — غروب آفتاب، گیت، پھول — وہ جوش جو دنیا روشن کر دے"],
+  ["How she checks on people quietly — a message, a small gesture — making sure they're okay without making any show of it.", "خاموشی سے لوگوں کا حال پوچھنا — بغیر دکھاوے کے، بس اطمینان کے لیے"],
+  ["The way she says goodnight — that particular softness in her voice that makes everything feel safe and completely settled.", "رات کو سونے کی بات — اس خاص نرمی والی آواز جو سب کچھ محفوظ اور مکمل لگائے"],
+  ["Her habit of looking for the good in people even when others have given up on them — she believes quietly and persistently.", "جن میں اور اچھائی نہ دیکھیں، اس میں بھی دیکھنا — خاموشی سے، مسلسل لوگوں پر یقین"],
+  ["The way she gets lost in thought and then comes back with a smile — InZiiii always wonders what beautiful place her mind visited.", "سوچوں میں گم ہو جانا اور مسکراتے ہوئے واپس آنا — انزئی سوچتا ہے اس کا ذہن کہاں گیا تھا"],
+  ["How she tucks her feet under her when she sits — a small comfortable gesture that makes her look perfectly at home anywhere.", "بیٹھ کر پاؤں موڑ لینا — ایک چھوٹا سکون بھرا انداز جو اسے ہر جگہ گھر جیسا لگائے"],
+  ["Her habit of remembering tiny details others forget — making people feel truly seen, known, and valued.", "چھوٹی تفصیلات یاد رکھنا — لوگوں کو واقعی دیکھا، جانا اور قدر کیا ہوا محسوس کرانا"],
+  ["The way she is gentle with herself on hard days — the quiet grace with which she picks herself back up.", "مشکل دنوں پر خود کے ساتھ نرمی — وہ خاموش نفاست جس سے اپنے آپ کو اٹھاتی ہے"],
+  ["How she makes every person she talks to feel like the most important person in the entire room.", "جس سے بات کرے اسے کمرے کا سب سے اہم انسان محسوس کرانا"],
+  ["Her millions of other habits — too beautiful, too numerous, too uniquely hers to ever fully describe. InZiiii loves every single one.", "اس کی لاکھوں اور عادتیں — بہت خوبصورت، بہت زیادہ، بہت منفرد — انزئی ہر ایک سے محبت کرتا ہے"]
+];
+
+/* ==========================================================
+   SECTIONS & NAVIGATION
+========================================================== */
+const sections = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'].map(id => document.getElementById(id));
+const snavs = document.querySelectorAll('.snav');
+const mnavs = document.querySelectorAll('.mnav-btn');
+const hpbar = document.getElementById('hpbar');
+let activeSection = 0;
+
+function scrollToSec(idx) {
+  sections[idx].scrollIntoView({ behavior: 'smooth' });
+}
+
+/* Intersection Observer */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio > 0.35) {
+      const idx = sections.indexOf(entry.target);
+      if (idx < 0) return;
+      activeSection = idx;
+      snavs.forEach((dot, i) => dot.classList.toggle('on', i === idx));
+      mnavs.forEach((dot, i) => dot.classList.toggle('on', i === idx));
+      hpbar.style.width = ((idx + 1) / sections.length * 100) + '%';
+    }
+  });
+}, { threshold: [0.35] });
+
+sections.forEach(section => observer.observe(section));
+
+/* ==========================================================
+   BUILD 99 REASONS
+========================================================== */
+const reasonsGrid = document.getElementById('reasonsGrid');
+REASONS.forEach(([num, en, ur]) => {
+  const card = document.createElement('div');
+  card.className = 'reason-card';
+  card.onclick = (e) => spawnBurst(e);
+  card.innerHTML = `
+    <div class="rnum">✦ Reason ${num} ✦</div>
+    <div class="ren">${en}</div>
+    <div class="rur">${ur}</div>
+  `;
+  reasonsGrid.appendChild(card);
+});
+
+/* ==========================================================
+   BUILD HABITS
+========================================================== */
+const habitsGrid = document.getElementById('habitsGrid');
+HABITS.forEach(([en, ur]) => {
+  const card = document.createElement('div');
+  card.className = 'habit-card';
+  card.onclick = (e) => spawnBurst(e);
+  card.innerHTML = `
+    <div class="hab-en">${en}</div>
+    <div class="hab-ur">${ur}</div>
+  `;
+  habitsGrid.appendChild(card);
+});
+
+/* ==========================================================
+   CURSOR EFFECTS
+========================================================== */
+const cursor = document.getElementById('cur');
+const cursorTrail = document.getElementById('cur2');
+let mouseX = 0, mouseY = 0, trailX = 0, trailY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+setInterval(() => {
+  trailX += (mouseX - trailX) * 0.18;
+  trailY += (mouseY - trailY) * 0.18;
+  cursorTrail.style.left = trailX + 'px';
+  cursorTrail.style.top = trailY + 'px';
+}, 16);
+
+/* Sparkle Trail */
+let lastSpark = 0;
+document.addEventListener('mousemove', (e) => {
+  const now = Date.now();
+  if (now - lastSpark < 55) return;
+  lastSpark = now;
+  
+  const spark = document.createElement('div');
+  spark.className = 'spkl';
+  const angle = Math.random() * Math.PI * 2;
+  const distance = 20 + Math.random() * 35;
+  spark.style.cssText = `
+    left: ${e.clientX}px;
+    top: ${e.clientY}px;
+    width: 5px;
+    height: 5px;
+    background: radial-gradient(circle, #FFD700, #FF2D78);
+    --sx: ${Math.cos(angle) * distance}px;
+    --sy: ${Math.sin(angle) * distance - 35}px;
+  `;
+  document.body.appendChild(spark);
+  setTimeout(() => spark.remove(), 900);
+});
+
+/* ==========================================================
+   HEART & CLICK EFFECTS
+========================================================== */
+const HEARTS = ['💖', '💕', '💗', '💓', '💞', '💝', '✨', '🌸', '🌹', '💫', '⭐', '🦋'];
+
+document.addEventListener('click', (e) => spawnHearts(e.clientX, e.clientY, 4));
+document.addEventListener('dblclick', (e) => {
+  spawnHearts(e.clientX, e.clientY, 12);
+  spawnText(e.clientX, e.clientY, 'I LOVE YOU RUKHIII 💖');
+});
+
+function spawnHearts(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'ch';
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 60 + Math.random() * 80;
+    el.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
+    el.style.cssText = `
+      left: ${x}px;
+      top: ${y}px;
+      font-size: ${1 + Math.random() * 1.2}rem;
+      --ex: ${Math.cos(angle) * distance}px;
+      --ey: ${-50 - Math.random() * 80}px;
+      --er: ${(Math.random() - 0.5) * 360}deg;
+      animation-duration: ${0.8 + Math.random() * 0.6}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+function spawnText(x, y, text) {
+  const el = document.createElement('div');
+  el.className = 'sptxt';
+  el.textContent = text;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+}
+
+function spawnBurst(e) {
+  spawnHearts(e.clientX, e.clientY, 8);
+  spawnText(e.clientX, e.clientY, 'رخئی 💖 انزئی');
+}
+
+/* ==========================================================
+   3D HEART EFFECT
+========================================================== */
+const heart3d = document.getElementById('lheart');
+document.addEventListener('mousemove', (e) => {
+  const dx = (e.clientX / window.innerWidth - 0.5) * 2;
+  const dy = (e.clientY / window.innerHeight - 0.5) * 2;
+  heart3d.style.transform = `rotateY(${dx * 35}deg) rotateX(${-dy * 35}deg)`;
+});
+
+document.addEventListener('touchmove', (e) => {
+  const touch = e.touches[0];
+  const dx = (touch.clientX / window.innerWidth - 0.5) * 2;
+  const dy = (touch.clientY / window.innerHeight - 0.5) * 2;
+  heart3d.style.transform = `rotateY(${dx * 35}deg) rotateX(${-dy * 35}deg)`;
+}, { passive: true });
+
+/* ==========================================================
+   BACKGROUND CANVAS (Floating Emojis & Petals)
+========================================================== */
+(function initBackgroundCanvas() {
+  const canvas = document.getElementById('bgc');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const emojis = ['💖', '💕', '💗', '💓', '💝', '✨', '🌸', '🌹', '⭐', '🌙', '🦋', '💫'];
+  const points = Array.from({ length: 80 }, (_, i) => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    emoji: emojis[i % emojis.length],
+    size: 8 + Math.random() * 20,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: -0.15 - Math.random() * 0.5,
+    alpha: 0.07 + Math.random() * 0.45,
+    wave: Math.random() * Math.PI * 2,
+    waveSpeed: 0.01 + Math.random() * 0.025
+  }));
+
+  const petals = Array.from({ length: 50 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: 3 + Math.random() * 7,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: 0.2 + Math.random() * 0.7,
+    alpha: 0.06 + Math.random() * 0.26,
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.035,
+    hue: 320 + Math.random() * 50
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // Background gradient
+    const gradient = ctx.createRadialGradient(width / 2, height * 0.4, 0, width / 2, height * 0.4, Math.max(width, height) * 0.9);
+    gradient.addColorStop(0, '#180028');
+    gradient.addColorStop(0.5, '#0d0020');
+    gradient.addColorStop(1, '#03000a');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    // Draw petals
+    petals.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      
+      if (p.y > height + 20) {
+        p.y = -20;
+        p.x = Math.random() * width;
+      }
+      if (p.x < -20) p.x = width + 20;
+      if (p.x > width + 20) p.x = -20;
+      
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = `hsl(${p.hue}, 80%, 70%)`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.radius, p.radius * 1.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Draw floating emojis
+    points.forEach(p => {
+      p.wave += p.waveSpeed;
+      p.x += p.vx + Math.sin(p.wave) * 0.35;
+      p.y += p.vy;
+      
+      if (p.y < -50) {
+        p.y = height + 50;
+        p.x = Math.random() * width;
+      }
+      if (p.x < -60) p.x = width + 60;
+      if (p.x > width + 60) p.x = -60;
+      
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.font = p.size + 'px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(p.emoji, p.x, p.y);
+      ctx.restore();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ==========================================================
+   FIREWORKS CANVAS
+========================================================== */
+(function initFireworksCanvas() {
+  const canvas = document.getElementById('fwc');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const particles = [];
+  const colors = ['#FFD700', '#FF2D78', '#FF1493', '#C77DFF', '#FFB3C6', '#fff', '#00F5D4', '#39ff14'];
+
+  window.burst = function(x, y) {
+    for (let i = 0; i < 70; i++) {
+      const angle = (i / 70) * Math.PI * 2;
+      const speed = 3 + Math.random() * 6;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 2 + Math.random() * 3.5,
+        decay: 0.014 + Math.random() * 0.012
+      });
+    }
+  };
+
+  function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.09;
+      p.alpha -= p.decay;
+      
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 9;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    
+    requestAnimationFrame(animateFireworks);
+  }
+  animateFireworks();
+
+  // Initial fireworks on load
+  setTimeout(() => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const positions = [[0.2, 0.35], [0.8, 0.3], [0.5, 0.22], [0.35, 0.5], [0.65, 0.45], [0.5, 0.35]];
+    positions.forEach(([rx, ry], i) => {
+      setTimeout(() => burst(w * rx, h * ry), i * 280);
+    });
+  }, 700);
+})();
+
+window.launchFireworks = function() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => burst(Math.random() * w, Math.random() * h * 0.65), i * 180);
+  }
+};
+
+/* ==========================================================
+   INTERACTIVE WIDGETS
+========================================================== */
+function showHeartbeat() {
+  const widget = document.getElementById('hbWidget');
+  widget.classList.toggle('show');
+  if (widget.classList.contains('show')) {
+    launchFireworks();
+  }
+}
+
+function showPie() {
+  const box = document.getElementById('pieBox');
+  box.classList.toggle('show');
+  if (box.classList.contains('show')) {
+    drawPie();
+    spawnConfetti();
+    launchFireworks();
+  }
+}
+
+function hackBurst() {
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => burst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7), i * 120);
+  }
+  spawnText(window.innerWidth / 2, window.innerHeight / 2, '💻 WORLD HACKED FOR RUKHIII 💚');
+}
+
+function drawPie() {
+  const svg = document.getElementById('pieSvg');
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="pieGradient" cx="50%" cy="40%">
+        <stop offset="0%" stop-color="#D2691E"/>
+        <stop offset="100%" stop-color="#8B4513"/>
+      </radialGradient>
+    </defs>
+    <circle cx="100" cy="120" r="72" fill="url(#pieGradient)"/>
+    <ellipse cx="100" cy="68" rx="70" ry="16" fill="#D2691E"/>
+    <ellipse cx="100" cy="64" rx="66" ry="13" fill="#F4A460"/>
+    <ellipse cx="100" cy="61" rx="60" ry="10" fill="#FFDAB9"/>
+    <ellipse cx="100" cy="61" rx="52" ry="7" fill="#FF6B6B" opacity="0.7"/>
+    <circle cx="70" cy="110" r="16" fill="#FF9999" opacity="0.5"/>
+    <circle cx="130" cy="110" r="16" fill="#FF9999" opacity="0.5"/>
+    <ellipse cx="82" cy="99" rx="9" ry="10" fill="#2D1B00"/>
+    <ellipse cx="118" cy="99" rx="9" ry="10" fill="#2D1B00"/>
+    <circle cx="86" cy="95" r="3.5" fill="white"/>
+    <circle cx="122" cy="95" r="3.5" fill="white"/>
+    <path d="M 78 120 Q 100 138 122 120" stroke="#5D2E00" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="100" y="55" font-size="18" text-anchor="middle" fill="#FF1493">♥</text>
+    <path d="M 80 50 Q 74 40 80 30" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <animate attributeName="opacity" values="0;0.6;0" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 100 46 Q 94 36 100 26" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <animate attributeName="opacity" values="0;0.6;0" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 120 50 Q 114 40 120 30" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <animate attributeName="opacity" values="0;0.6;0" dur="2s" begin="1.4s" repeatCount="indefinite"/>
+    </path>
+  `;
+}
+
+function spawnConfetti() {
+  const colors = ['#FFD700', '#FF2D78', '#C77DFF', '#FF1493', '#FFB3C6', '#00F5D4', '#39ff14', '#fd79a8'];
+  for (let i = 0; i < 160; i++) {
+    setTimeout(() => {
+      const confetti = document.createElement('div');
+      confetti.className = 'cnf';
+      const size = 5 + Math.random() * 10;
+      confetti.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        top: -20px;
+        width: ${size}px;
+        height: ${size * (0.5 + Math.random())}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        animation-duration: ${1.6 + Math.random() * 2.2}s;
+        animation-delay: ${Math.random() * 0.5}s;
+      `;
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3500);
+    }, Math.random() * 500);
+  }
+}
+
+function sendButterflies() {
+  for (let i = 0; i < 24; i++) {
+    setTimeout(() => {
+      const butterfly = document.createElement('div');
+      butterfly.className = 'bfly';
+      const bx = (Math.random() - 0.5) * 700;
+      const by = -(200 + Math.random() * 500);
+      const br = (Math.random() - 0.5) * 720;
+      butterfly.style.cssText = `
+        left: ${25 + Math.random() * 50}vw;
+        top: ${40 + Math.random() * 30}vh;
+        --bx: ${bx}px;
+        --by: ${by}px;
+        --br: ${br}deg;
+        animation-duration: ${1.5 + Math.random() * 2}s;
+        font-size: ${1.2 + Math.random() * 1.4}rem;
+      `;
+      butterfly.textContent = '🦋';
+      document.body.appendChild(butterfly);
+      setTimeout(() => butterfly.remove(), 3000);
+    }, i * 100);
+  }
+  spawnText(window.innerWidth / 2, window.innerHeight / 2, '🦋 Free as InZiiii\'s love for Rukhiii 🦋');
+}
+
+/* ==========================================================
+   TOUCH SWIPE FOR MOBILE
+========================================================== */
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  const dx = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 60) {
+    if (dx > 0 && activeSection < 7) scrollToSec(activeSection + 1);
+    if (dx < 0 && activeSection > 0) scrollToSec(activeSection - 1);
+  }
+}, { passive: true });
+
+/* ==========================================================
+   KEYBOARD NAVIGATION
+========================================================== */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    scrollToSec(Math.min(7, activeSection + 1));
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    scrollToSec(Math.max(0, activeSection - 1));
+  }
+});
+</script>
+</body>
+</html>
